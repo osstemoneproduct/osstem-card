@@ -5,95 +5,79 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#eb6100">
+<meta name="theme-color" content="#FB4A00">
 <title>OSSTEM 디지털 명함</title>
 <!--
-  OSSTEM 영업사원 디지털 명함 — 원장님이 QR 스티커를 찍으면 열리는 페이지
+  OSSTEM 디지털 명함 — QR 스티커를 찍으면 열리는 페이지
   · ?id=xxxxxx → c/xxxxxx.json (디자인 연구소가 등록한 명함)
-  · #d=…       → 주소에 담긴 명함 (Osstem Maker 미리보기용)
+  · #d=…       → 주소에 담긴 명함 (Osstem Maker 미리보기 · 명함 링크)
+  템플릿(d.t): sales 영업사원 / doctoro 닥터오(AS) — 디자인 연구소 시안(942×1670) 기준, 1em = 시안 10px
 -->
 <style>
 @font-face{font-family:Pretendard;src:url('fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
-:root{--ink:#1f2329;--sub:#6b7380;--line:#e6e8ec;--bg:#f4f5f8;--brand:#eb6100;--call:#22b35e}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--brand)}
-body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;word-break:keep-all;background:var(--bg,#FB4A00);color:var(--fg,#fff)}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
-svg{width:22px;height:22px;flex-shrink:0}
-.wrap{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 14px calc(26px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 16px;min-height:54px}
-.top img{height:24px}
-.share{width:38px;height:38px;border-radius:50%;background:#ffffff2b;color:#fff;display:flex;align-items:center;justify-content:center}
-.share svg{width:18px;height:18px}
-.sheet{background:var(--bg);border-radius:22px;padding:18px 14px 16px}
-.tag{font-size:15px;font-weight:800;color:var(--brand);letter-spacing:.02em;padding:2px 6px 12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px}
-.who{display:flex;align-items:center;gap:16px}
-.ph{width:76px;height:76px;border-radius:50%;background:#e9ebef center/cover no-repeat;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#9aa1ad}
-.nm{font-size:24px;font-weight:800;letter-spacing:-.01em}
-.nm small{font-size:17px;font-weight:700;margin-left:6px;color:#3a414c}
-.br{margin-top:4px;font-size:14.5px;font-weight:600;color:var(--sub)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.chips span{font-size:12.5px;font-weight:700;color:var(--brand);background:#fff1e8;border-radius:999px;padding:4px 10px}
-.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.act{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
-.act i{width:48px;height:48px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.act.off{opacity:.3;pointer-events:none}
-.call{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;margin-top:12px;border-radius:14px;background:var(--brand);color:#fff;font-size:17px;font-weight:800}
-.rows{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 16px}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);min-height:52px}
-.row:first-child{border-top:0}
-.row .l{width:68px;flex-shrink:0;font-size:13.5px;color:var(--sub);padding-left:9px;border-left:2px solid #d5d8de;line-height:1.1}
-.row .v{flex:1;min-width:0;font-size:15.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
-.row .v.lnk{color:#2f62e8}
-.row .v small{display:block;font-size:12.5px;color:var(--sub);font-weight:500}
-.row .go{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--call);background:#eaf8f0}
-.row .go.cp{color:var(--sub);background:var(--bg)}
-.row .go svg{width:18px;height:18px}
-.foot{margin-top:18px;text-align:center;font-size:12px;color:#ffffffc0}
-.msg{background:#fff;border-radius:22px;padding:70px 26px;text-align:center;color:var(--sub);line-height:1.65;font-size:15px}
-.msg b{display:block;font-size:19px;color:var(--ink);margin-bottom:8px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.t-sales{--bg:#FB4A00;--fg:#ffffff;--box:#161616;--boxfg:#ffffff}
+.t-doctoro{--bg:#A9B6C1;--fg:#000000;--box:#FB4A00;--boxfg:#ffffff}
+.dz{font-size:calc(min(100vw,480px) / 94.2);max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:8.3em 6.4em calc(9em + env(safe-area-inset-bottom)) 6.3em;position:relative}
+.top{display:flex;justify-content:space-between;align-items:flex-start;padding-left:2.4em}
+.top img{width:22.4em;height:auto;display:block}
+.top button{width:4.6em;height:4.6em;margin:.1em -.5em 0 0;display:flex;align-items:flex-start;justify-content:flex-end}
+.top svg{width:4.2em;height:4.2em}
+.brand{font-size:15.2em;font-weight:900;letter-spacing:-.045em;line-height:.8;margin:.75em 0 0 .13em;white-space:nowrap}
+.hero{position:relative;padding-left:2.7em;min-height:41.9em}
+.t-sales .hero{margin-top:9.6em}
+.t-doctoro .hero{margin-top:5.6em}
+.ph{position:absolute;right:0;top:0;width:41.9em;height:41.9em;border-radius:50%;background:#D9D9D9 center 22%/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:1em;color:#9aa1ad}
+.ph span{font-size:12em;font-weight:800}
+.t-doctoro .ph{top:-2.6em}
+.txt{position:relative;max-width:36em}
+.br{font-size:3em;font-weight:500;line-height:1.2;padding-top:.15em}
+.en{font-size:12.3em;font-weight:700;letter-spacing:-.025em;line-height:.86;margin-top:.12em;overflow-wrap:anywhere}
+.ko{font-size:3.6em;font-weight:700;margin-top:.45em;display:flex;align-items:baseline}
+.ko small{font-size:.83em;font-weight:400;margin-left:1.1em}
+.ko small::before{content:'|';margin-right:.75em;font-weight:300}
+.tag{font-size:2.8em;font-weight:500;line-height:1.55;margin-top:1.15em;white-space:pre-line}
+.boxes{display:grid;gap:2.3em;margin-top:8.6em}
+.t-sales .boxes{grid-template-columns:1fr 1fr}
+.box{position:relative;display:block;background:var(--box);color:var(--boxfg);border-radius:.4em;padding:3.6em 3.8em}
+.t-sales .box{height:39.7em}
+.t-doctoro .box{height:27.9em}
+.box small{display:block;font-size:2.8em;font-weight:500}
+.box b{display:block;font-size:3.75em;font-weight:700;letter-spacing:-.005em;margin-top:.2em;white-space:nowrap}
+.box .ic{position:absolute;color:var(--boxfg)}
+.t-sales .box .ic{left:3.8em;top:17.4em;height:11.5em}
+.t-doctoro .box .ic{right:3.9em;top:3.6em;height:11.5em}
+.box .ic svg{height:100%;width:auto;display:block}
+.box em{position:absolute;right:1.3em;bottom:1.45em;font-style:normal;font-size:2.5em;font-weight:500;display:flex;align-items:center;gap:.25em}
+.box em svg{width:1.2em;height:1.2em}
+.rows{margin-top:7.6em;padding-left:3.1em;display:grid;grid-template-columns:auto 1fr;column-gap:0;row-gap:2.6em;font-size:1em}
+.rows dt,.rows dd{font-size:2.8em;line-height:1.5;font-weight:400}
+.rows dt{width:5.15em;position:relative;white-space:nowrap}
+.rows dt::after{content:'';position:absolute;left:5.15em;top:.35em;height:.95em;border-left:1px solid currentColor}
+.rows dd{padding-left:1.15em;overflow-wrap:anywhere;font-weight:500;max-width:21.6em}
+.rows dd a,.rows dd button{text-decoration:none;text-align:left}
+.save{display:flex;align-items:center;justify-content:center;gap:.5em;margin:7em 0 0 0;height:3.4em;width:100%;border:1px solid currentColor;border-radius:.4em;font-size:2.4em;font-weight:600;opacity:.92}
+.msg{max-width:420px;margin:30vh auto 0;padding:0 26px;text-align:center;line-height:1.65;font-size:15px}
+.msg b{display:block;font-size:19px;margin-bottom:8px}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#141416;color:#fff;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
-html{scrollbar-width:none}::-webkit-scrollbar{display:none}
-/* --- 템플릿: clean(화이트) --- */
-body.t-clean,html:has(body.t-clean){background:#f4f5f8}
-.t-clean .share{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0002}
-.t-clean .sheet{background:none;padding:0}
-.t-clean .tag{display:none}
-.t-clean .card{border:0;box-shadow:0 10px 30px -16px #1f232940;padding:28px 20px 20px;text-align:center}
-.t-clean .who{flex-direction:column;gap:12px}
-.t-clean .ph{width:96px;height:96px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--brand)}
-.t-clean .chips{justify-content:center}
-.t-clean .rows{border:0}
-.t-clean .foot{color:var(--faint,#9aa1ad)}
-/* --- 템플릿: navy(네이비) --- */
-body.t-navy,html:has(body.t-navy){background:#111c30}
-.t-navy .sheet{background:#1b2840}
-.t-navy .tag{color:#ff8a4c}
-.t-navy .card,.t-navy .rows{border:0}
-.t-navy .call{background:var(--brand)}
-.t-navy .foot{color:#ffffff80}
 </style>
 </head>
-<body>
-<main class="wrap" id="app"><div class="msg">명함을 불러오고 있어요…</div></main>
+<body class="t-sales">
+<main id="app"><div class="msg">명함을 불러오고 있어요…</div></main>
 <div class="toast" id="toast" role="status"></div>
 <script src="qr.js"></script>
 <script src="sticker.js"></script>
 <script>
 const OC=window.OsstemCard;
-const IC={
-  tel:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-  sms:'<path d="M4 5h16v11H9l-5 4z"/>',
-  talk:'<path d="M12 4C7 4 3 7.2 3 11.1c0 2.5 1.6 4.6 4 5.9L6.2 20l3.6-2.3c.7.1 1.4.2 2.2.2 5 0 9-3.2 9-7.1S17 4 12 4z"/>',
-  save:'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>',
-  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
-  map:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-  share:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>'
-};
-const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS={"mob": "<svg viewBox=\"96 968 80 118\" fill=\"none\"><path d=\"M117.296 973.172H155.546C161.759 973.172 166.796 978.209 166.796 984.422V1069.92C166.796 1076.14 161.759 1081.17 155.546 1081.17H117.296C111.083 1081.17 106.046 1076.14 106.046 1069.92V984.422C106.046 978.209 111.083 973.172 117.296 973.172Z\" stroke-width=\"3.38\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M127.421 981.047H145.421\" stroke-width=\"5.98\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M125.171 1072.17H147.671\" stroke-width=\"3.38\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M125.155 1009.73L120.013 1013.85C116.927 1015.91 121.041 1027.22 129.27 1035.45C137.498 1043.68 148.812 1047.79 150.869 1044.71L154.984 1039.56L144.698 1032.36L139.555 1037.51C133.384 1034.42 128.241 1029.28 125.155 1023.11L130.298 1017.96L125.155 1009.73Z\" stroke-width=\"3.38\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M142.609 1005.8C145.805 1006.05 148.806 1007.44 151.073 1009.71C153.34 1011.97 154.727 1014.98 154.984 1018.17M142.609 1012.55C144.021 1012.77 145.327 1013.43 146.338 1014.44C147.349 1015.45 148.013 1016.76 148.234 1018.17\" stroke-width=\"3.38\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path opacity=\"0.65\" d=\"M101.546 997.922V1011.42M101.546 1017.05V1026.05M171.296 1002.42V1022.67\" stroke-width=\"3.38\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "desk": "<svg viewBox=\"524 973 122 112\" fill=\"none\"><path d=\"M542.3 992.772C550.198 992.772 556.6 999.174 556.6 1007.07V1066.87C556.6 1074.77 550.198 1081.17 542.3 1081.17C534.402 1081.17 528 1074.77 528 1066.87V1007.07C528 999.174 534.402 992.772 542.3 992.772Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M564.4 1001.87H611.2C613.613 1001.87 615.928 1002.83 617.635 1004.54C619.341 1006.24 620.3 1008.56 620.3 1010.97V1073.37C620.3 1075.44 619.478 1077.42 618.015 1078.89C616.553 1080.35 614.569 1081.17 612.5 1081.17H564.4M578.7 994.072V977.172H642.4V1081.17H628.1\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M573.5 1012.27H608.6C609.318 1012.27 609.9 1012.85 609.9 1013.57V1029.17C609.9 1029.89 609.318 1030.47 608.6 1030.47H573.5C572.782 1030.47 572.2 1029.89 572.2 1029.17V1013.57C572.2 1012.85 572.782 1012.27 573.5 1012.27Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M573.76 1039.57H578.44C579.302 1039.57 580 1040.27 580 1041.13V1044.51C580 1045.37 579.302 1046.07 578.44 1046.07H573.76C572.898 1046.07 572.2 1045.37 572.2 1044.51V1041.13C572.2 1040.27 572.898 1039.57 573.76 1039.57Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M588.06 1039.57H592.74C593.602 1039.57 594.3 1040.27 594.3 1041.13V1044.51C594.3 1045.37 593.602 1046.07 592.74 1046.07H588.06C587.198 1046.07 586.5 1045.37 586.5 1044.51V1041.13C586.5 1040.27 587.198 1039.57 588.06 1039.57Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M602.36 1039.57H607.04C607.902 1039.57 608.6 1040.27 608.6 1041.13V1044.51C608.6 1045.37 607.902 1046.07 607.04 1046.07H602.36C601.498 1046.07 600.8 1045.37 600.8 1044.51V1041.13C600.8 1040.27 601.498 1039.57 602.36 1039.57Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M573.76 1052.57H578.44C579.302 1052.57 580 1053.27 580 1054.13V1057.51C580 1058.37 579.302 1059.07 578.44 1059.07H573.76C572.898 1059.07 572.2 1058.37 572.2 1057.51V1054.13C572.2 1053.27 572.898 1052.57 573.76 1052.57Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M588.06 1052.57H592.74C593.602 1052.57 594.3 1053.27 594.3 1054.13V1057.51C594.3 1058.37 593.602 1059.07 592.74 1059.07H588.06C587.198 1059.07 586.5 1058.37 586.5 1057.51V1054.13C586.5 1053.27 587.198 1052.57 588.06 1052.57Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M602.36 1052.57H607.04C607.902 1052.57 608.6 1053.27 608.6 1054.13V1057.51C608.6 1058.37 607.902 1059.07 607.04 1059.07H602.36C601.498 1059.07 600.8 1058.37 600.8 1057.51V1054.13C600.8 1053.27 601.498 1052.57 602.36 1052.57Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M573.76 1065.57H578.44C579.302 1065.57 580 1066.27 580 1067.13V1070.51C580 1071.37 579.302 1072.07 578.44 1072.07H573.76C572.898 1072.07 572.2 1071.37 572.2 1070.51V1067.13C572.2 1066.27 572.898 1065.57 573.76 1065.57Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M588.06 1065.57H592.74C593.602 1065.57 594.3 1066.27 594.3 1067.13V1070.51C594.3 1071.37 593.602 1072.07 592.74 1072.07H588.06C587.198 1072.07 586.5 1071.37 586.5 1070.51V1067.13C586.5 1066.27 587.198 1065.57 588.06 1065.57Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M602.36 1065.57H607.04C607.902 1065.57 608.6 1066.27 608.6 1067.13V1070.51C608.6 1071.37 607.902 1072.07 607.04 1072.07H602.36C601.498 1072.07 600.8 1071.37 600.8 1070.51V1067.13C600.8 1066.27 601.498 1065.57 602.36 1065.57Z\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>"};
+const ARROW_UR='<svg viewBox="830 81 47 47" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M834 124L873 85M873 123V85H835"/></svg>';
+const ARROW_R='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+const SAVE='<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>{ u=String(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u; try{ const x=new URL(u); return /^https?:$/.test(x.protocol)?x.href:''; }catch(e){ return ''; } };
 const okPhoto=s=>/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(s||'')?s:'';
@@ -107,56 +91,51 @@ async function load(){
   if(!/^[a-z0-9]{4,12}$/.test(id)) return {err:'none'};
   try{ const r=await fetch(`c/${id}.json?t=${Date.now()}`,{cache:'no-store'}); if(!r.ok) return {err:'wait'}; const j=await r.json(); return {d:j.data||j}; }catch(e){ return {err:'net'}; }
 }
-const THEMES={partner:['PARTNER','#ffffff'],clean:['','#eb6100'],navy:['OSSTEM PARTNER','#ffffff']};
-function render(d){
-  const app=document.getElementById('app'), th=THEMES[d.t]?d.t:'partner';
-  document.body.className='t-'+th; document.querySelector('meta[name=theme-color]').content=th==='clean'?'#f4f5f8':th==='navy'?'#111c30':'#eb6100';
-  const m=OC.digits(d.m), o=OC.digits(d.o), tel=m||o, url=safeUrl(d.w), ph=okPhoto(d.ph), mail=okMail(d.e);
-  const map=d.a?'https://map.naver.com/p/search/'+encodeURIComponent(d.a):'';
+async function render(d){
+  const th=d.t==='doctoro'?'doctoro':'sales';
+  document.body.className='t-'+th;
+  document.querySelector('meta[name=theme-color]').content=th==='doctoro'?'#A9B6C1':'#FB4A00';
   document.title=`${d.n||''} ${d.g||''} · OSSTEM`.trim();
+  const m=OC.digits(d.m), o=OC.digits(d.o), url=safeUrl(d.w), ph=okPhoto(d.ph), mail=okMail(d.e);
+  const map=d.a?'https://map.naver.com/p/search/'+encodeURIComponent(d.a):'';
+  const logo=await OC.fullLogoURL(th==='doctoro'?'#000000':'#ffffff');
+  const box=(label,num,tel,icon,go)=>`<a class="box" href="tel:${tel}"><small>${label}</small><b>${esc(num)}</b><span class="ic">${ICONS[icon]}</span><em>${go}${ARROW_R}</em></a>`;
+  const boxes= th==='doctoro'
+    ? (d.m||d.o ? box(d.m?'핸드폰':'회사',d.m||d.o,m||o,'mob','문의하기') : '')
+    : [d.m&&box('핸드폰',d.m,m,'mob','전화하기'), d.o&&box('회사',d.o,o,'desk','전화하기')].filter(Boolean).join('');
   const rows=[
-    d.m&&['핸드폰',esc(d.m),`tel:${m}`,'call'],
-    d.o&&['회사',esc(d.o),`tel:${o}`,'call'],
-    mail&&['이메일',`<a class="v lnk" href="mailto:${esc(mail)}">${esc(mail)}</a>`,'','raw'],
-    url&&['홈페이지',`<a class="v lnk" href="${esc(url)}" target="_blank" rel="noopener">${esc(d.w.replace(/^https?:\/\//,''))}</a>`,'','raw'],
-    d.k&&['카카오톡',esc(d.k),'','copy'],
-    d.p&&['담당 제품',esc(d.p),'',''],
-    d.a&&['주소',`${esc(d.a)}${d.z?`<small>우편번호 ${esc(d.z)}</small>`:''}`,map,'map']
+    d.a&&['주소',`<a href="${esc(map)}" target="_blank" rel="noopener">${d.z?esc(d.z)+' ':''}${esc(d.a)}</a>`],
+    mail&&['이메일',`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`],
+    url&&['홈페이지',`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(d.w.replace(/^https?:\/\//,''))}</a>`],
+    d.k&&['카카오톡',`<button data-copy="${esc(d.k)}">${esc(d.k)}</button>`],
+    d.p&&['담당 제품',esc(d.p)]
   ].filter(Boolean);
-  const logo=OC.logoURL(THEMES[th][1]);
-  app.innerHTML=`
-    <div class="top">${logo?`<img alt="OSSTEM" src="${logo}">`:'<span></span>'}<button class="share" id="share" aria-label="명함 공유하기">${sv(IC.share)}</button></div>
-    <section class="sheet">
-      <p class="tag">${THEMES[th][0]}</p>
-      <div class="card">
-        <div class="who"><div class="ph" ${ph?`style="background-image:url('${ph}')"`:''}>${ph?'':esc((d.n||'O').slice(0,1))}</div>
-          <div><h1 class="nm">${esc(d.n||'')}${d.g?`<small>${esc(d.g)}</small>`:''}</h1><p class="br">오스템임플란트${d.b?' · '+esc(d.b):''}</p>
-          ${d.p?`<div class="chips">${d.p.split(/[,·\/]/).map(s=>s.trim()).filter(Boolean).slice(0,4).map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}</div></div>
-        <nav class="acts" aria-label="바로 연결">
-          <a class="act ${tel?'':'off'}" href="tel:${tel}"><i>${sv(IC.tel)}</i>전화</a>
-          <a class="act ${m?'':'off'}" href="sms:${m}"><i>${sv(IC.sms)}</i>문자</a>
-          <button class="act ${d.k?'':'off'}" id="kakao"><i>${sv(IC.talk)}</i>카카오톡</button>
-          <button class="act" id="save"><i>${sv(IC.save)}</i>연락처 저장</button>
-        </nav>
+  document.getElementById('app').innerHTML=`<div class="dz">
+    <div class="top">${logo?`<img src="${logo}" alt="OSSTEM IMPLANT">`:'<span></span>'}<button id="share" aria-label="명함 공유하기">${ARROW_UR}</button></div>
+    ${th==='doctoro'?'<p class="brand">DOCTOR.O</p>':''}
+    <section class="hero">
+      <div class="ph" ${ph?`style="background-image:url('${ph}')"`:''}>${ph?'':`<span>${esc((d.n||'O').slice(0,1))}</span>`}</div>
+      <div class="txt">
+        ${d.b?`<p class="br">${esc(d.b)}</p>`:''}
+        ${d.en?`<p class="en">${esc(d.en).replace(/\s+/,'<br>')}</p>`:''}
+        <h1 class="ko">${esc(d.n||'')}${d.g?`<small>${esc(d.g)}</small>`:''}</h1>
+        ${d.i?`<p class="tag">${esc(d.i)}</p>`:''}
       </div>
-      ${tel?`<a class="call" href="tel:${tel}">${sv(IC.tel)}전화 걸기 · ${esc(d.m||d.o)}</a>`:''}
-      ${rows.length?`<div class="rows">${rows.map(([l,v,href,kind])=>`<div class="row"><span class="l">${l}</span>${kind==='raw'?v:`<span class="v">${v}</span>`}${
-        kind==='call'?`<a class="go" href="${href}" aria-label="${l} 전화">${sv(IC.tel)}</a>`:
-        kind==='map'?`<a class="go cp" href="${esc(href)}" target="_blank" rel="noopener" aria-label="지도 보기">${sv(IC.map)}</a>`:
-        kind==='copy'?`<button class="go cp" data-copy="${esc(d.k)}" aria-label="카카오톡 ID 복사">${sv(IC.copy)}</button>`:''}</div>`).join('')}</div>`:''}
     </section>
-    <p class="foot">OSSTEM IMPLANT 디지털 명함</p>`;
+    ${boxes?`<div class="boxes">${boxes}</div>`:''}
+    ${rows.length?`<dl class="rows">${rows.map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')}</dl>`:''}
+    <button class="save" id="save">${SAVE}연락처 저장</button>
+  </div>`;
   document.getElementById('save').onclick=()=>{
     const blob=new Blob([OC.vcard(d)],{type:'text/vcard;charset=utf-8'}), a=document.createElement('a');
     a.href=URL.createObjectURL(blob); a.download=(d.n||'명함')+'.vcf'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('연락처 파일을 열면 저장돼요');
   };
-  document.getElementById('kakao').onclick=()=>copy(d.k,'카카오톡 ID를 복사했어요 · 친구 추가에 붙여 넣어 주세요');
-  app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,'카카오톡 ID를 복사했어요'));
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,'카카오톡 ID를 복사했어요'));
   document.getElementById('share').onclick=async()=>{ if(navigator.share){ try{ await navigator.share({title:document.title,url:location.href}); }catch(e){} return; } copy(location.href,'명함 주소를 복사했어요'); };
 }
 const MSG={none:['명함 주소가 올바르지 않아요','QR 코드를 다시 찍어 주세요.'],wait:['명함을 준비하고 있어요','디자인 연구소에서 등록하고 있어요. 잠시 후 다시 열어 주세요.'],net:['명함을 불러오지 못했어요','인터넷 연결을 확인하고 다시 열어 주세요.'],bad:['명함 정보를 읽지 못했어요','주소가 잘렸을 수 있어요. 다시 열어 주세요.']};
-async function main(){ await OC.loadLogo(); const r=await load(); if(r.d) render(OC.clean(r.d)); else { const [t,m]=MSG[r.err]; document.getElementById('app').innerHTML=`<div class="msg"><b>${t}</b>${m}</div>`; } }
+async function main(){ const r=await load(); if(r.d) await render(OC.clean(r.d)); else { const [t,m]=MSG[r.err]; document.getElementById('app').innerHTML=`<div class="msg"><b>${t}</b>${m}</div>`; } }
 main(); window.addEventListener('hashchange',main);
 </script>
 </body>
