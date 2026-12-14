@@ -67,14 +67,14 @@ const pngOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
 
 async function status(id){
   const n=$('#stat'); if(!n) return;
-  try{ const r=await fetch(`${OC.HOST}c/${id}.json?t=${Date.now()}`,{cache:'no-store'}); n.className='stat'+(r.ok?' ok':''); n.textContent=r.ok?'등록됨 · QR이 열려요':'아직 등록 전이에요'; }
+  try{ const r=await fetch(`${OC.HOST}c/${id}.json?t=${Date.now()}`,{cache:'no-store'}); n.className='stat'+(r.ok?' ok':''); n.textContent=r.ok?'등록됨 · 사진까지 나와요':'등록 전 · QR은 열리지만 사진이 빠져요'; }
   catch(e){ n.textContent='등록 상태를 확인하지 못했어요'; }
 }
 (async()=>{
   const h=/[#&]d=([\w-]+)/.exec(location.hash);
   let req=null; try{ if(h) req=await OC.unpack(h[1]); }catch(e){}
   if(!req||!/^[a-z0-9]{4,12}$/.test(req.id||'')){ $('#lead').textContent=''; $('#app').innerHTML='<div class="msg"><b>요청 정보를 읽지 못했어요</b>링크가 잘렸을 수 있어요. 영업사원에게 링크를 다시 받아 주세요.</div>'; return; }
-  const d=OC.clean(req.d), id=req.id, style=OC.STYLES[req.s]?req.s:'orange', url=OC.shortUrl(id);
+  const d=OC.clean(req.d), id=req.id, style=OC.STYLES[req.s]?req.s:'orange', url=await OC.cardUrl(id,{...d,t:req.d.t});
   const who=`${d.n||''}${d.g?' '+d.g:''}`.trim()||'이름 없음';
   $('#lead').textContent=`${who}${d.b?' · '+d.b:''} 님이 QR 스티커를 요청했어요.`;
   document.title=`${who} · QR 스티커 인쇄 요청`;
@@ -88,12 +88,12 @@ async function status(id){
         <div class="btns"><button class="btn pri" id="dl-stk">${sv(DL)}스티커 PNG</button><button class="btn" id="dl-qr">${sv(DL)}QR만 PNG</button></div></div></div>
       <div class="step"><span class="num">2</span><div><b>명함 등록하기</b><p>등록 파일을 받아 GitHub <b>c 폴더</b>에 끌어다 놓고 <b>Commit changes</b>를 눌러 주세요. 같은 이름 파일이 있으면 덮어써요 — 내용만 바뀌고 스티커는 그대로 써요.</p>
         <div class="btns"><button class="btn pri" id="dl-json">${sv(DL)}등록 파일 (${id}.json)</button><a class="btn" href="${OC.uploadUrl}" target="_blank" rel="noopener">${sv(UP)}GitHub c 폴더 열기</a></div></div></div>
-      <div class="step"><span class="num">3</span><div><b>QR 열어 보기</b><p>올린 뒤 1~2분이면 열려요. 휴대폰으로 스티커 QR을 찍어 확인해 주세요.</p>
+      <div class="step"><span class="num">3</span><div><b>QR 열어 보기</b><p>QR은 등록 전에도 열려요. 등록하고 1~2분 뒤 다시 찍으면 사진까지 나와요.</p>
         <div class="url">${esc(url)}</div>
         <div class="btns"><span class="stat" id="stat">확인 중…</span><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${sv(EXT)}명함 열어 보기</a><button class="btn" id="re">다시 확인</button></div></div></div>
     </section></div>`;
   await Promise.all([OC.loadLogo(), ...['600','700','800'].map(w=>document.fonts.load(`${w} 40px Pretendard`))]).catch(()=>{});
-  const c=$('#stk'); OC.drawSticker(c,d,{style,id});
+  const c=$('#stk'); OC.drawSticker(c,d,{style,id,url});
   const base=`${(d.n||'명함').replace(/[\\/:*?"<>|]/g,'_')}${d.b?'_'+d.b.replace(/[\\/:*?"<>|]/g,'_'):''}`;
   $('#dl-stk').onclick=async()=>{ save(await pngOf(c),`${base}_QR스티커.png`); toast('스티커 PNG를 저장했어요'); };
   $('#dl-qr').onclick=async()=>{ save(await pngOf(OC.qrCanvas(url,1200)),`${base}_QR.png`); toast('QR PNG를 저장했어요'); };

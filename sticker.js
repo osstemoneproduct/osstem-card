@@ -22,6 +22,8 @@ const STYLES={orange:'오렌지',white:'화이트'};
 
 const newId=()=>{ const r=crypto.getRandomValues(new Uint8Array(6)); return [...r].map(x=>ID_CH[x%ID_CH.length]).join(''); };
 const shortUrl=id=>HOST+'?id='+id;
+/* QR 주소 — 명함 내용(사진 제외)을 주소에 담아서 등록 전에도 바로 열려요. 디자인 연구소가 c/<id>.json을 등록하면 그 내용(사진 포함)이 우선이에요 */
+async function cardUrl(id,d){ const r={...d}; delete r.ph; return shortUrl(id)+'#d='+await pack(r); }
 const digits=s=>String(s||'').replace(/[^\d+]/g,'');
 
 /* --- QR --- */
@@ -58,7 +60,7 @@ function rrect(x,X,Y,W,H,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+W,Y,X+W,Y
 
 /* --- QR 스티커 (1200×800 · 3:2) — 오렌지 라벨 위에 이름·소속·핸드폰·QR --- */
 const STK={W:1200,H:800};
-function drawSticker(c,d,{style='orange',id}={}){
+function drawSticker(c,d,{style='orange',id,url}={}){
   const W=STK.W,H=STK.H; c.width=W; c.height=H; const x=c.getContext('2d');
   const S=style==='white'
     ? {bg:'#ffffff',ink:'#1f2329',sub:'#5b6472',line:'#eb6100',ghost:'#eb61001f',qr:'#141416',accent:'#eb6100'}
@@ -71,7 +73,7 @@ function drawSticker(c,d,{style='orange',id}={}){
   x.lineWidth=5; x.strokeStyle=S.line; rrect(x,56,150,W-112,H-300,34); x.stroke();
   /* QR — 오른쪽 */
   const qs=300, qx=W-56-40-qs, qy=150+(H-300-qs)/2;
-  if(id){ const q=qrCanvas(shortUrl(id),qs,{dark:S.qr,light:null,margin:0}); x.imageSmoothingEnabled=false; x.drawImage(q,qx,qy,qs,qs); x.imageSmoothingEnabled=true; }
+  if(id){ const q=qrCanvas(url||shortUrl(id),qs,{dark:S.qr,light:null,margin:0}); x.imageSmoothingEnabled=false; x.drawImage(q,qx,qy,qs,qs); x.imageSmoothingEnabled=true; }
   else { x.fillStyle=S.ghost; x.fillRect(qx,qy,qs,qs); }
   /* 글 — 왼쪽 */
   const lx=118, maxW=qx-lx-50;
@@ -127,6 +129,6 @@ function fullLogoURL(color){
     ox.drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height); ox.globalCompositeOperation='source-in'; ox.fillStyle=color; ox.fillRect(0,0,o.width,o.height);
     res(fullCache[color]=o.toDataURL('image/png')); }; im.onerror=()=>res(''); im.src=WM_FULL; });
 }
-window.OsstemCard={HOST,REPO,FIELDS,STYLES,STK,newId,shortUrl,qrCanvas,loadLogo,logoURL,fullLogoURL,drawSticker,vcard,pack,unpack,clean,digits,
+window.OsstemCard={HOST,REPO,FIELDS,STYLES,STK,newId,shortUrl,cardUrl,qrCanvas,loadLogo,logoURL,fullLogoURL,drawSticker,vcard,pack,unpack,clean,digits,
   uploadUrl:'https://github.com/'+REPO+'/upload/main/c'};
 })();

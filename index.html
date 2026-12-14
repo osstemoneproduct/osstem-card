@@ -87,9 +87,15 @@ async function copy(s,msg){ try{ await navigator.clipboard.writeText(s); toast(m
 
 async function load(){
   const q=new URLSearchParams(location.search), id=(q.get('id')||'').toLowerCase(), h=/[#&]d=([\w-]+)/.exec(location.hash);
-  if(h){ try{ return {d:await OC.unpack(h[1])}; }catch(e){ return {err:'bad'}; } }
-  if(!/^[a-z0-9]{4,12}$/.test(id)) return {err:'none'};
-  try{ const r=await fetch(`c/${id}.json?t=${Date.now()}`,{cache:'no-store'}); if(!r.ok) return {err:'wait'}; const j=await r.json(); return {d:j.data||j}; }catch(e){ return {err:'net'}; }
+  let hd=null, herr=null; if(h){ try{ hd=await OC.unpack(h[1]); }catch(e){ herr='bad'; } }
+  /* 등록된 명함(c/<id>.json · 사진 포함)이 있으면 그게 최신이에요. 없으면 QR 주소에 담긴 내용으로 바로 보여줘요 */
+  if(/^[a-z0-9]{4,12}$/.test(id)){
+    try{ const r=await fetch(`c/${id}.json?t=${Date.now()}`,{cache:'no-store'}); if(r.ok){ const j=await r.json(); return {d:{...(hd||{}),...(j.data||j)}}; } }catch(e){ if(!hd) return {err:'net'}; }
+    if(hd) return {d:hd};
+    return {err:herr||'wait'};
+  }
+  if(hd) return {d:hd};
+  return {err:herr||'none'};
 }
 async function render(d){
   const th=d.t==='doctoro'?'doctoro':'sales';
