@@ -29,7 +29,7 @@ const digits=s=>String(s||'').replace(/[^\d+]/g,'');
 /* --- QR --- */
 function qrMatrix(text,ecc){
   qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
-  const q=qrcode(0,ecc||'M'); q.addData(text,'Byte'); q.make(); return q;
+  const q=qrcode(0,ecc||(text.length>160?'L':'M')); q.addData(text,'Byte'); q.make(); return q;
 }
 function qrCanvas(text,px=1000,{dark='#141416',light='#ffffff',margin=4}={}){
   const q=qrMatrix(text), n=q.getModuleCount(), cell=Math.max(2,Math.floor(px/(n+margin*2))), c=document.createElement('canvas');
