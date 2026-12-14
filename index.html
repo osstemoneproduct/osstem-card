@@ -4,141 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>디지털 명함</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eb6100">
+<title>OSSTEM 디지털 명함</title>
 <!--
-  Osstem Maker 디지털 명함 — 휴대폰에서 QR을 찍으면 열리는 페이지
-  · 명함 내용은 주소 뒤(#d=…)에 담겨 와요. 서버에 저장하지 않아요.
-  · 이 card 폴더를 웹에 올리고, 그 주소를 index.html의 CARD_HOST에 넣으면 다른 사람 휴대폰에서도 열려요.
+  OSSTEM 영업사원 디지털 명함 — 원장님이 QR 스티커를 찍으면 열리는 페이지
+  · ?id=xxxxxx → c/xxxxxx.json (디자인 연구소가 등록한 명함)
+  · #d=…       → 주소에 담긴 명함 (Osstem Maker 미리보기용)
 -->
 <style>
-@font-face{font-family:Pretendard;src:url('../magicalign-film-studio 2/cording/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
-:root{--ink:#182336;--sub:#5b6472;--line:#e4e6ea;--bg:#f1f2f4;--card:#fff;--accent:#ff5d27}
+@font-face{font-family:Pretendard;src:url('fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#1f2329;--sub:#6b7380;--line:#e6e8ec;--bg:#f4f5f8;--brand:#eb6100;--call:#22b35e}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg)}
+html,body{background:var(--brand)}
 body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;word-break:keep-all}
 a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg{width:22px;height:22px;flex-shrink:0}
-.wrap{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-.cover{position:relative;height:250px;background:#dfe2e7 72% 18%/cover no-repeat;overflow:hidden}
-.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0000002e 100%)}
-.cover.none{height:150px;background:linear-gradient(135deg,#e7e9ed,#d3d7de)}
-.cover.none::after{display:none}
-.share{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#ffffffe0;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0002}
-.share svg{width:19px;height:19px}
-.prof{position:relative;margin:-56px 16px 0;background:var(--card);border-radius:20px;padding:26px 22px 22px;box-shadow:0 10px 30px -14px #18233640;text-align:center}
-.mark{width:64px;height:64px;margin:-58px auto 12px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;border:4px solid #fff;box-shadow:0 4px 14px -4px #0004}
-.clinic{font-size:13.5px;font-weight:700;color:var(--accent);letter-spacing:.01em}
-.name{margin-top:6px;font-size:26px;font-weight:800;letter-spacing:-.01em}
-.name small{margin-left:6px;font-size:15px;font-weight:600;color:var(--sub)}
-.intro{margin-top:10px;font-size:15px;line-height:1.55;color:var(--sub);white-space:pre-line}
-.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px}
-.act{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink);padding:4px 0;border:0;background:none;font-family:inherit;cursor:pointer}
-.act i{width:50px;height:50px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.act.off{opacity:.35;pointer-events:none}
-.cta{display:flex;flex-direction:column;gap:10px;margin:16px 16px 0}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:14px;font-size:17px;font-weight:700;border:0;font-family:inherit}
-.btn.pri{background:var(--accent);color:#fff}
-.btn.sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn.sec b{color:#03c75a}
-.info{margin:16px 16px 0;background:var(--card);border-radius:18px;padding:6px 18px}
-.row{display:flex;align-items:flex-start;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 14px calc(26px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 16px;min-height:54px}
+.top img{height:24px}
+.share{width:38px;height:38px;border-radius:50%;background:#ffffff2b;color:#fff;display:flex;align-items:center;justify-content:center}
+.share svg{width:18px;height:18px}
+.sheet{background:var(--bg);border-radius:22px;padding:18px 14px 16px}
+.tag{font-size:15px;font-weight:800;color:var(--brand);letter-spacing:.02em;padding:2px 6px 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+.who{display:flex;align-items:center;gap:16px}
+.ph{width:76px;height:76px;border-radius:50%;background:#e9ebef center/cover no-repeat;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#9aa1ad}
+.nm{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.nm small{font-size:17px;font-weight:700;margin-left:6px;color:#3a414c}
+.br{margin-top:4px;font-size:14.5px;font-weight:600;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chips span{font-size:12.5px;font-weight:700;color:var(--brand);background:#fff1e8;border-radius:999px;padding:4px 10px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.act{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.act i{width:48px;height:48px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.act.off{opacity:.3;pointer-events:none}
+.call{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;margin-top:12px;border-radius:14px;background:var(--brand);color:#fff;font-size:17px;font-weight:800}
+.rows{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);min-height:52px}
 .row:first-child{border-top:0}
-.row svg{color:var(--sub);margin-top:1px;width:20px;height:20px}
-.row div{flex:1;min-width:0}
-.row small{display:block;font-size:12.5px;color:var(--sub);margin-bottom:3px}
-.row span{font-size:15.5px;font-weight:600;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
-.row em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent);align-self:center;white-space:nowrap}
-.foot{margin-top:22px;text-align:center;font-size:12px;color:#9aa1ad}
-.save{margin:16px 16px 0}
-.empty{padding:80px 28px;text-align:center;color:var(--sub);line-height:1.6}
-.empty b{display:block;font-size:19px;color:var(--ink);margin-bottom:8px}
-.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#141416;color:#fff;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.row .l{width:68px;flex-shrink:0;font-size:13.5px;color:var(--sub);padding-left:9px;border-left:2px solid #d5d8de;line-height:1.1}
+.row .v{flex:1;min-width:0;font-size:15.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.row .v.lnk{color:#2f62e8}
+.row .v small{display:block;font-size:12.5px;color:var(--sub);font-weight:500}
+.row .go{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--call);background:#eaf8f0}
+.row .go.cp{color:var(--sub);background:var(--bg)}
+.row .go svg{width:18px;height:18px}
+.foot{margin-top:18px;text-align:center;font-size:12px;color:#ffffffc0}
+.msg{background:#fff;border-radius:22px;padding:70px 26px;text-align:center;color:var(--sub);line-height:1.65;font-size:15px}
+.msg b{display:block;font-size:19px;color:var(--ink);margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#141416;color:#fff;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
-<main class="wrap" id="app"></main>
+<main class="wrap" id="app"><div class="msg">명함을 불러오고 있어요…</div></main>
 <div class="toast" id="toast" role="status"></div>
+<script src="qr.js"></script>
+<script src="sticker.js"></script>
 <script>
-/* 명함 데이터: #d=base64url(UTF-8 JSON) — 키를 짧게 써서 QR을 작게 만들어요
-   t 템플릿 · c 치과명 · n 이름 · r 직함 · p 대표 전화 · m 휴대폰 · e 이메일 · a 주소 · h 진료시간 · k 연결 유형 · u 연결 URL · i 소개 */
-const COVERS={ortho:'img/ortho.jpg', clinic:'img/clinic.jpg'};
-const LINKS={naver:['네이버 예약','<b>N</b> 네이버 예약하기'],kakao:['카카오톡','카카오톡 상담하기'],home:['홈페이지','홈페이지 보기'],insta:['인스타그램','인스타그램 보기'],link:['바로가기','바로가기']};
+const OC=window.OsstemCard;
 const IC={
   tel:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
   sms:'<path d="M4 5h16v11H9l-5 4z"/>',
-  map:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
-  mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
-  phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
-  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  talk:'<path d="M12 4C7 4 3 7.2 3 11.1c0 2.5 1.6 4.6 4 5.9L6.2 20l3.6-2.3c.7.1 1.4.2 2.2.2 5 0 9-3.2 9-7.1S17 4 12 4z"/>',
   save:'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  map:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   share:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>'
 };
-const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const digits=s=>String(s||'').replace(/[^\d+]/g,'');
 const safeUrl=u=>{ u=String(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u; try{ const x=new URL(u); return /^https?:$/.test(x.protocol)?x.href:''; }catch(e){ return ''; } };
-function decode(){
-  const m=/[#&]d=([\w-]+)/.exec(location.hash); if(!m) return null;
-  try{ const b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')); return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))); }catch(e){ return null; }
+const okPhoto=s=>/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(s||'')?s:'';
+const okMail=s=>/^[^\s@<>"']+@[^\s@<>"']+$/.test(s||'')?s:'';
+function toast(s){ const t=document.getElementById('toast'); t.textContent=s; t.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('on'),2000); }
+async function copy(s,msg){ try{ await navigator.clipboard.writeText(s); toast(msg); }catch(e){ toast(s); } }
+
+async function load(){
+  const q=new URLSearchParams(location.search), id=(q.get('id')||'').toLowerCase(), h=/[#&]d=([\w-]+)/.exec(location.hash);
+  if(h){ try{ return {d:await OC.unpack(h[1])}; }catch(e){ return {err:'bad'}; } }
+  if(!/^[a-z0-9]{4,12}$/.test(id)) return {err:'none'};
+  try{ const r=await fetch(`c/${id}.json?t=${Date.now()}`,{cache:'no-store'}); if(!r.ok) return {err:'wait'}; const j=await r.json(); return {d:j.data||j}; }catch(e){ return {err:'net'}; }
 }
-function vcard(d){
-  const e=s=>String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
-  return ['BEGIN:VCARD','VERSION:3.0',`FN:${e(d.n||d.c)}`,`N:${e(d.n||d.c)};;;;`,d.c?`ORG:${e(d.c)}`:'',d.r?`TITLE:${e(d.r)}`:'',
-    d.p?`TEL;TYPE=WORK,VOICE:${digits(d.p)}`:'',d.m?`TEL;TYPE=CELL:${digits(d.m)}`:'',d.e?`EMAIL:${e(d.e)}`:'',d.a?`ADR;TYPE=WORK:;;${e(d.a)};;;;`:'',
-    safeUrl(d.u)?`URL:${safeUrl(d.u)}`:'',d.h?`NOTE:${e('진료시간 '+d.h)}`:'','END:VCARD'].filter(Boolean).join('\r\n');
-}
-function toast(s){ const t=document.getElementById('toast'); t.textContent=s; t.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('on'),1800); }
-function render(){
-  const d=decode(), app=document.getElementById('app');
-  if(!d){ app.innerHTML='<div class="empty"><b>명함 정보를 찾지 못했어요</b>QR 코드를 다시 찍어 주세요.</div>'; return; }
-  document.title=(d.n?d.n+' · ':'')+(d.c||'디지털 명함');
-  const tel=digits(d.p), mob=digits(d.m), url=safeUrl(d.u), lk=LINKS[d.k]||LINKS.link;
+function render(d){
+  const app=document.getElementById('app');
+  const m=OC.digits(d.m), o=OC.digits(d.o), tel=m||o, url=safeUrl(d.w), ph=okPhoto(d.ph), mail=okMail(d.e);
   const map=d.a?'https://map.naver.com/p/search/'+encodeURIComponent(d.a):'';
-  const cover=COVERS[d.t];
+  document.title=`${d.n||''} ${d.g||''} · OSSTEM`.trim();
   const rows=[
-    d.p&&['tel','대표 전화',d.p,`tel:${tel}`,'전화'],
-    d.m&&['phone','휴대폰',d.m,`tel:${mob}`,'전화'],
-    d.e&&['mail','이메일',d.e,`mailto:${d.e}`,'메일'],
-    d.a&&['map','주소',d.a,map,'지도'],
-    d.h&&['clock','진료시간',d.h,'',''],
-    url&&['link',lk[0],url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),url,'열기']
+    d.m&&['핸드폰',esc(d.m),`tel:${m}`,'call'],
+    d.o&&['회사',esc(d.o),`tel:${o}`,'call'],
+    mail&&['이메일',`<a class="v lnk" href="mailto:${esc(mail)}">${esc(mail)}</a>`,'','raw'],
+    url&&['홈페이지',`<a class="v lnk" href="${esc(url)}" target="_blank" rel="noopener">${esc(d.w.replace(/^https?:\/\//,''))}</a>`,'','raw'],
+    d.k&&['카카오톡',esc(d.k),'','copy'],
+    d.p&&['담당 제품',esc(d.p),'',''],
+    d.a&&['주소',`${esc(d.a)}${d.z?`<small>우편번호 ${esc(d.z)}</small>`:''}`,map,'map']
   ].filter(Boolean);
+  const logo=OC.logoURL('#ffffff');
   app.innerHTML=`
-    <div class="cover ${cover?'':'none'}" ${cover?`style="background-image:url('${cover}')"`:''}>
-      <button class="share" id="share" aria-label="명함 공유하기">${sv(IC.share)}</button></div>
-    <section class="prof">
-      ${cover?'':`<div class="mark" aria-hidden="true">${esc((d.c||d.n||'치').trim().slice(0,1))}</div>`}
-      ${d.c&&d.n?`<p class="clinic">${esc(d.c)}</p>`:''}
-      <h1 class="name">${esc(d.n||d.c||'')}${d.n&&d.r?`<small>${esc(d.r)}</small>`:''}</h1>
-      ${d.i?`<p class="intro">${esc(d.i)}</p>`:''}
-      <nav class="acts" aria-label="바로 연결">
-        <a class="act ${tel||mob?'':'off'}" href="tel:${tel||mob}"><i>${sv(IC.tel)}</i>전화</a>
-        <a class="act ${mob||tel?'':'off'}" href="sms:${mob||tel}"><i>${sv(IC.sms)}</i>문자</a>
-        <a class="act ${map?'':'off'}" href="${esc(map)}" target="_blank" rel="noopener"><i>${sv(IC.map)}</i>길찾기</a>
-        <button class="act" id="save-a"><i>${sv(IC.save)}</i>연락처 저장</button>
-      </nav>
+    <div class="top">${logo?`<img alt="OSSTEM" src="${logo}">`:'<span></span>'}<button class="share" id="share" aria-label="명함 공유하기">${sv(IC.share)}</button></div>
+    <section class="sheet">
+      <p class="tag">PARTNER</p>
+      <div class="card">
+        <div class="who"><div class="ph" ${ph?`style="background-image:url('${ph}')"`:''}>${ph?'':esc((d.n||'O').slice(0,1))}</div>
+          <div><h1 class="nm">${esc(d.n||'')}${d.g?`<small>${esc(d.g)}</small>`:''}</h1><p class="br">오스템임플란트${d.b?' · '+esc(d.b):''}</p>
+          ${d.p?`<div class="chips">${d.p.split(/[,·\/]/).map(s=>s.trim()).filter(Boolean).slice(0,4).map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}</div></div>
+        <nav class="acts" aria-label="바로 연결">
+          <a class="act ${tel?'':'off'}" href="tel:${tel}"><i>${sv(IC.tel)}</i>전화</a>
+          <a class="act ${m?'':'off'}" href="sms:${m}"><i>${sv(IC.sms)}</i>문자</a>
+          <button class="act ${d.k?'':'off'}" id="kakao"><i>${sv(IC.talk)}</i>카카오톡</button>
+          <button class="act" id="save"><i>${sv(IC.save)}</i>연락처 저장</button>
+        </nav>
+      </div>
+      ${tel?`<a class="call" href="tel:${tel}">${sv(IC.tel)}전화 걸기 · ${esc(d.m||d.o)}</a>`:''}
+      ${rows.length?`<div class="rows">${rows.map(([l,v,href,kind])=>`<div class="row"><span class="l">${l}</span>${kind==='raw'?v:`<span class="v">${v}</span>`}${
+        kind==='call'?`<a class="go" href="${href}" aria-label="${l} 전화">${sv(IC.tel)}</a>`:
+        kind==='map'?`<a class="go cp" href="${esc(href)}" target="_blank" rel="noopener" aria-label="지도 보기">${sv(IC.map)}</a>`:
+        kind==='copy'?`<button class="go cp" data-copy="${esc(d.k)}" aria-label="카카오톡 ID 복사">${sv(IC.copy)}</button>`:''}</div>`).join('')}</div>`:''}
     </section>
-    <div class="cta">
-      ${tel||mob?`<a class="btn pri" href="tel:${tel||mob}">${sv(IC.tel)}전화 걸기 · ${esc(d.p||d.m)}</a>`:''}
-      ${url?`<a class="btn sec" href="${esc(url)}" target="_blank" rel="noopener">${lk[1]}</a>`:''}
-    </div>
-    ${rows.length?`<section class="info">${rows.map(([ic,l,v,h,a])=>`<${h?`a href="${esc(h)}"${/^https/.test(h)?' target="_blank" rel="noopener"':''}`:'div'} class="row">${sv(IC[ic])}<div><small>${l}</small><span>${esc(v)}</span></div>${a?`<em>${a}</em>`:''}</${h?'a':'div'}>`).join('')}</section>`:''}
-    <p class="foot">Osstem Maker 디지털 명함</p>`;
-  const save=()=>{
-    const blob=new Blob([vcard(d)],{type:'text/vcard;charset=utf-8'}), a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download=(d.n||d.c||'명함')+'.vcf'; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('연락처 파일을 열면 저장할 수 있어요');
+    <p class="foot">OSSTEM IMPLANT 디지털 명함</p>`;
+  document.getElementById('save').onclick=()=>{
+    const blob=new Blob([OC.vcard(d)],{type:'text/vcard;charset=utf-8'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=(d.n||'명함')+'.vcf'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('연락처 파일을 열면 저장돼요');
   };
-  document.getElementById('save-a').onclick=save;
-  document.getElementById('share').onclick=async()=>{
-    const data={title:document.title,url:location.href};
-    try{ if(navigator.share) return await navigator.share(data); await navigator.clipboard.writeText(location.href); toast('명함 주소를 복사했어요'); }catch(e){}
-  };
+  document.getElementById('kakao').onclick=()=>copy(d.k,'카카오톡 ID를 복사했어요 · 친구 추가에 붙여 넣어 주세요');
+  app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,'카카오톡 ID를 복사했어요'));
+  document.getElementById('share').onclick=async()=>{ if(navigator.share){ try{ await navigator.share({title:document.title,url:location.href}); }catch(e){} return; } copy(location.href,'명함 주소를 복사했어요'); };
 }
-render(); window.addEventListener('hashchange',render);
+const MSG={none:['명함 주소가 올바르지 않아요','QR 코드를 다시 찍어 주세요.'],wait:['명함을 준비하고 있어요','디자인 연구소에서 등록하고 있어요. 잠시 후 다시 열어 주세요.'],net:['명함을 불러오지 못했어요','인터넷 연결을 확인하고 다시 열어 주세요.'],bad:['명함 정보를 읽지 못했어요','주소가 잘렸을 수 있어요. 다시 열어 주세요.']};
+(async()=>{ await OC.loadLogo(); const r=await load(); if(r.d) render(OC.clean(r.d)); else { const [t,m]=MSG[r.err]; document.getElementById('app').innerHTML=`<div class="msg"><b>${t}</b>${m}</div>`; } })();
+window.addEventListener('hashchange',()=>location.reload());
 </script>
 </body>
 </html>
