@@ -56,6 +56,25 @@ svg{width:22px;height:22px;flex-shrink:0}
 .msg b{display:block;font-size:19px;color:var(--ink);margin-bottom:8px}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#141416;color:#fff;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+/* --- 템플릿: clean(화이트) --- */
+body.t-clean,html:has(body.t-clean){background:#f4f5f8}
+.t-clean .share{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0002}
+.t-clean .sheet{background:none;padding:0}
+.t-clean .tag{display:none}
+.t-clean .card{border:0;box-shadow:0 10px 30px -16px #1f232940;padding:28px 20px 20px;text-align:center}
+.t-clean .who{flex-direction:column;gap:12px}
+.t-clean .ph{width:96px;height:96px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--brand)}
+.t-clean .chips{justify-content:center}
+.t-clean .rows{border:0}
+.t-clean .foot{color:var(--faint,#9aa1ad)}
+/* --- 템플릿: navy(네이비) --- */
+body.t-navy,html:has(body.t-navy){background:#111c30}
+.t-navy .sheet{background:#1b2840}
+.t-navy .tag{color:#ff8a4c}
+.t-navy .card,.t-navy .rows{border:0}
+.t-navy .call{background:var(--brand)}
+.t-navy .foot{color:#ffffff80}
 </style>
 </head>
 <body>
@@ -88,8 +107,10 @@ async function load(){
   if(!/^[a-z0-9]{4,12}$/.test(id)) return {err:'none'};
   try{ const r=await fetch(`c/${id}.json?t=${Date.now()}`,{cache:'no-store'}); if(!r.ok) return {err:'wait'}; const j=await r.json(); return {d:j.data||j}; }catch(e){ return {err:'net'}; }
 }
+const THEMES={partner:['PARTNER','#ffffff'],clean:['','#eb6100'],navy:['OSSTEM PARTNER','#ffffff']};
 function render(d){
-  const app=document.getElementById('app');
+  const app=document.getElementById('app'), th=THEMES[d.t]?d.t:'partner';
+  document.body.className='t-'+th; document.querySelector('meta[name=theme-color]').content=th==='clean'?'#f4f5f8':th==='navy'?'#111c30':'#eb6100';
   const m=OC.digits(d.m), o=OC.digits(d.o), tel=m||o, url=safeUrl(d.w), ph=okPhoto(d.ph), mail=okMail(d.e);
   const map=d.a?'https://map.naver.com/p/search/'+encodeURIComponent(d.a):'';
   document.title=`${d.n||''} ${d.g||''} · OSSTEM`.trim();
@@ -102,11 +123,11 @@ function render(d){
     d.p&&['담당 제품',esc(d.p),'',''],
     d.a&&['주소',`${esc(d.a)}${d.z?`<small>우편번호 ${esc(d.z)}</small>`:''}`,map,'map']
   ].filter(Boolean);
-  const logo=OC.logoURL('#ffffff');
+  const logo=OC.logoURL(THEMES[th][1]);
   app.innerHTML=`
     <div class="top">${logo?`<img alt="OSSTEM" src="${logo}">`:'<span></span>'}<button class="share" id="share" aria-label="명함 공유하기">${sv(IC.share)}</button></div>
     <section class="sheet">
-      <p class="tag">PARTNER</p>
+      <p class="tag">${THEMES[th][0]}</p>
       <div class="card">
         <div class="who"><div class="ph" ${ph?`style="background-image:url('${ph}')"`:''}>${ph?'':esc((d.n||'O').slice(0,1))}</div>
           <div><h1 class="nm">${esc(d.n||'')}${d.g?`<small>${esc(d.g)}</small>`:''}</h1><p class="br">오스템임플란트${d.b?' · '+esc(d.b):''}</p>
@@ -135,8 +156,8 @@ function render(d){
   document.getElementById('share').onclick=async()=>{ if(navigator.share){ try{ await navigator.share({title:document.title,url:location.href}); }catch(e){} return; } copy(location.href,'명함 주소를 복사했어요'); };
 }
 const MSG={none:['명함 주소가 올바르지 않아요','QR 코드를 다시 찍어 주세요.'],wait:['명함을 준비하고 있어요','디자인 연구소에서 등록하고 있어요. 잠시 후 다시 열어 주세요.'],net:['명함을 불러오지 못했어요','인터넷 연결을 확인하고 다시 열어 주세요.'],bad:['명함 정보를 읽지 못했어요','주소가 잘렸을 수 있어요. 다시 열어 주세요.']};
-(async()=>{ await OC.loadLogo(); const r=await load(); if(r.d) render(OC.clean(r.d)); else { const [t,m]=MSG[r.err]; document.getElementById('app').innerHTML=`<div class="msg"><b>${t}</b>${m}</div>`; } })();
-window.addEventListener('hashchange',()=>location.reload());
+async function main(){ await OC.loadLogo(); const r=await load(); if(r.d) render(OC.clean(r.d)); else { const [t,m]=MSG[r.err]; document.getElementById('app').innerHTML=`<div class="msg"><b>${t}</b>${m}</div>`; } }
+main(); window.addEventListener('hashchange',main);
 </script>
 </body>
 </html>
