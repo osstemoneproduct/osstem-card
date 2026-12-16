@@ -10,54 +10,58 @@
 <!--
   OSSTEM 디지털 명함 — QR 스티커를 찍으면 열리는 페이지
   · ?id=xxxxxx → c/xxxxxx.json (디자인 연구소가 등록한 명함)
-  · #d=…       → 주소에 담긴 명함 (Osstem Maker 미리보기 · 명함 링크)
-  템플릿(d.t): sales 영업사원 / doctoro 닥터오(AS) — 디자인 연구소 시안(942×1670) 기준, 1em = 시안 10px
+  · #d=…       → 주소에 담긴 명함 (One Maker 미리보기 · 명함 링크)
+  · d.lf       → 리플렛 이미지 (연락처 저장 아래, 내려야 보여요 · QR 주소에는 안 담기고 등록 파일에만)
+  템플릿(d.t): sales 영업사원 / doctoro 닥터오(AS) / doctor 원장님 — 디자인 연구소 시안(390px 폭, 2026-12-16) 기준
 -->
 <style>
 @font-face{font-family:Pretendard;src:url('fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scrollbar-width:none}::-webkit-scrollbar{display:none}
-body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;word-break:keep-all;background:var(--bg,#FB4A00);color:var(--fg,#fff)}
+/* 디자인 연구소 시안(390px 폭) 기준 — u(N) = 시안 N px */
+:root{--u:calc(min(100vw,480px) / 390)}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;word-break:keep-all;background:var(--bg);color:var(--fg)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.t-sales{--bg:#FB4A00;--fg:#ffffff;--box:#161616;--boxfg:#ffffff}
-.t-doctoro{--bg:#A9B6C1;--fg:#000000;--box:#FB4A00;--boxfg:#ffffff}
-.dz{font-size:calc(min(100vw,480px) / 94.2);max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:8.3em 6.4em calc(9em + env(safe-area-inset-bottom)) 6.3em;position:relative}
-.top{display:flex;justify-content:space-between;align-items:flex-start;padding-left:2.4em}
-.top img{width:22.4em;height:auto;display:block}
-.top button{width:4.6em;height:4.6em;margin:.1em -.5em 0 0;display:flex;align-items:flex-start;justify-content:flex-end}
-.top svg{width:4.2em;height:4.2em}
-.brand{font-size:15.2em;font-weight:900;letter-spacing:-.045em;line-height:.8;margin:.75em 0 0 .13em;white-space:nowrap}
-.hero{position:relative;padding-left:1.8em;min-height:36em}
-.t-sales .hero{margin-top:15.8em}
-.t-doctoro .hero{margin-top:9.6em}
-.ph{position:absolute;right:0;top:.5em;width:36em;height:36em;border-radius:50%;background:#D9D9D9 center 22%/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:1em;color:#9aa1ad}
-.ph span{font-size:11em;font-weight:800}
-.txt{position:relative;max-width:39em}
-.br{font-size:3.4em;font-weight:400;line-height:1.2}
-.ko{font-size:11.2em;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:.18em;white-space:nowrap}
-.en{font-size:3.2em;font-weight:700;line-height:1.2;margin-top:.78em}
-.tag{font-size:3.4em;font-weight:400;line-height:1.47;margin-top:.75em;white-space:pre-line}
-.boxes{display:grid;gap:2.2em;margin-top:9.6em}
-.t-doctoro .boxes{margin-top:9.6em}
-.t-sales .boxes{grid-template-columns:1fr 1fr}
-.box{position:relative;display:block;background:var(--box);color:var(--boxfg);border-radius:.4em;padding:5.2em 4em 0}
-.t-sales .box{height:39.6em}
-.t-doctoro .box{height:21.3em;padding-top:4.7em}
-.box .hd{display:flex;align-items:center;font-size:3.2em;line-height:1.2;white-space:nowrap}
-.box .hd b{font-weight:700;margin-right:.3em}
-.box .hd span{font-weight:400}
-.box .hd svg{margin-left:auto;width:1em;height:1em;flex:none}
-.box .num{position:absolute;left:.66em;bottom:.53em;font-size:6.1em;font-weight:700;line-height:1.2;letter-spacing:-.005em}
-.t-doctoro .box .num{font-size:7.5em;left:.56em;bottom:.45em;white-space:nowrap}
-.t-doctoro .box .hd span{font-weight:700}
-.rows{margin-top:7.6em;padding-left:2.1em;display:grid;grid-template-columns:auto 1fr;column-gap:0;row-gap:2.1em;font-size:1em}
-.rows dt,.rows dd{font-size:3.6em;line-height:1.45;font-weight:400}
-.rows dt{width:4.6em;position:relative;white-space:nowrap}
-.rows dt::after{content:'';position:absolute;left:4.6em;top:.3em;height:.9em;border-left:1.5px solid currentColor}
-.rows dd{padding-left:1.3em;overflow-wrap:anywhere}
-.rows dd a,.rows dd button{text-decoration:none;text-align:left}
-.save{display:flex;align-items:center;justify-content:center;gap:.4em;margin:5em 0 0 0;height:2.7em;width:100%;border:1.5px solid currentColor;border-radius:.3em;font-size:3.4em;font-weight:600}
+.t-sales{--bg:#FB4A00;--fg:#fff;--box:#161616;--boxfg:#fff;--save:#000;--savefg:#fff}
+.t-doctoro{--bg:#A9B6C1;--fg:#000;--box:#FB4A00;--boxfg:#fff;--save:#FB4A00;--savefg:#fff}
+.t-doctor{--bg:#F9F9F9;--fg:#000;--box:#000;--boxfg:#fff;--save:#000;--savefg:#fff}
+.dz{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(var(--u)*49) calc(var(--u)*24) calc(var(--u)*34 + env(safe-area-inset-bottom));position:relative}
+.top{display:flex;justify-content:space-between;align-items:flex-start;height:calc(var(--u)*34)}
+.top img.os{width:calc(var(--u)*92);height:auto;display:block}
+.top .cl{height:calc(var(--u)*32);min-width:calc(var(--u)*91);max-width:calc(var(--u)*200);padding:0 calc(var(--u)*12);background:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*13);color:#000;white-space:nowrap}
+.top .cl.img{padding:calc(var(--u)*4) calc(var(--u)*8)}
+.top .cl img{max-height:100%;max-width:100%;display:block}
+.top button{width:calc(var(--u)*28);height:calc(var(--u)*28);margin:calc(var(--u)*4) calc(var(--u)*10) 0 0;display:flex;align-items:center;justify-content:center}
+.top button svg{width:100%;height:100%}
+.brand{font-size:calc(var(--u)*63);font-weight:900;letter-spacing:-.045em;line-height:.8;margin:calc(var(--u)*58) 0 0 calc(var(--u)*7);white-space:nowrap}
+.hero{position:relative;padding-left:calc(var(--u)*8);min-height:calc(var(--u)*170);margin-top:calc(var(--u)*39)}
+.t-doctoro .hero{margin-top:calc(var(--u)*54)}
+.ph{position:absolute;right:calc(var(--u)*8);top:calc(var(--u)*14);width:calc(var(--u)*140);height:calc(var(--u)*140);border-radius:50%;background:#D9D9D9 center 22%/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#9aa1ad}
+.ph span{font-size:calc(var(--u)*46);font-weight:800}
+.txt{position:relative;max-width:calc(var(--u)*190)}
+.br{font-size:calc(var(--u)*15);line-height:1.2;white-space:nowrap}
+.ko{font-size:calc(var(--u)*50);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:calc(var(--u)*6);white-space:nowrap}
+.en{font-size:calc(var(--u)*12);font-weight:700;line-height:1.2;margin-top:calc(var(--u)*10)}
+.tag{font-size:calc(var(--u)*15);line-height:1.47;margin-top:calc(var(--u)*12);white-space:pre-line}
+.box{display:block;margin-top:calc(var(--u)*30);background:var(--box);color:var(--boxfg);padding:calc(var(--u)*20) calc(var(--u)*24) calc(var(--u)*18) calc(var(--u)*16);position:relative}
+.box .hd{display:flex;align-items:center;font-size:calc(var(--u)*15);font-weight:700;line-height:calc(var(--u)*24)}
+.box .acts{margin-left:auto;display:flex;gap:calc(var(--u)*24)}
+.box .acts a{width:calc(var(--u)*26);height:calc(var(--u)*24);display:flex;align-items:center;justify-content:center}
+.box .acts svg{width:calc(var(--u)*22);height:calc(var(--u)*22)}
+.box .num{display:block;font-size:calc(var(--u)*27);font-weight:700;letter-spacing:-.005em;line-height:1.2;margin-top:calc(var(--u)*8);white-space:nowrap}
+.save{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);margin-top:calc(var(--u)*8);height:calc(var(--u)*55);width:100%;background:var(--save);color:var(--savefg);font-size:calc(var(--u)*15);font-weight:700}
+.save svg{width:calc(var(--u)*24);height:calc(var(--u)*24)}
+.rows{margin-top:calc(var(--u)*42);padding-left:calc(var(--u)*8);display:grid;grid-template-columns:calc(var(--u)*79) 1fr;row-gap:calc(var(--u)*12)}
+.rows dt{font-size:calc(var(--u)*11);line-height:calc(var(--u)*22);white-space:nowrap;position:relative;padding-top:calc(var(--u)*1)}
+.rows dt::after{content:'';position:absolute;left:calc(var(--u)*65);top:calc(var(--u)*6);height:calc(var(--u)*12);border-left:1.2px solid currentColor}
+.rows dd{font-size:calc(var(--u)*15);line-height:calc(var(--u)*22);overflow-wrap:anywhere}
+.rows dd a,.rows dd button{text-align:left;display:flex;align-items:flex-start;gap:calc(var(--u)*10);width:100%}
+/* 줄 오른쪽 끝 동그란 아이콘 — 누르면 무엇을 하는지(지도·전화·메일·바로가기·복사) */
+.ri{flex:none;width:calc(var(--u)*28);height:calc(var(--u)*28);margin:calc(var(--u)*-3) 0 calc(var(--u)*-3) auto;padding:calc(var(--u)*7);overflow:visible;border-radius:50%;background:color-mix(in srgb,currentColor 13%,transparent)}
+.leaf{margin-top:calc(var(--u)*56)}
+.leaf-h{font-size:calc(var(--u)*13);font-weight:700;margin:0 0 calc(var(--u)*10) calc(var(--u)*8);opacity:.85}
+.leaf img{display:block;width:100%;height:auto;border-radius:calc(var(--u)*6);box-shadow:0 calc(var(--u)*10) calc(var(--u)*30) calc(var(--u)*-16) #0006;background:#fff}
 .msg{max-width:420px;margin:30vh auto 0;padding:0 26px;text-align:center;line-height:1.65;font-size:15px}
 .msg b{display:block;font-size:19px;margin-bottom:8px}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#141416;color:#fff;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
@@ -71,12 +75,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script src="sticker.js"></script>
 <script>
 const OC=window.OsstemCard;
-const ARROW_UR='<svg viewBox="830 81 47 47" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M834 124L873 85M873 123V85H835"/></svg>';
-const ARROW_R='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h19M14 5l7 7-7 7"/></svg>';
-const SAVE='<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>';
+const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7.5A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5h-2"/></svg>';
+/* 줄마다 누르면 무엇을 하는지 — 지도 열기 · 메일 쓰기 · 사이트 바로가기 · 복사 */
+const RI=p=>`<svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC_MAP=RI('<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>');
+const IC_MAIL=RI('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/>');
+const IC_LINK=RI('<path d="M15 3h6v6M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>');
+const IC_TEL=RI('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>');
+const BI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC_MAIL_B=BI('<rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3 6.5 9 6.5 9-6.5"/>');
+const IC_CALL=BI('<path d="M5 3.5h3.5L10 8l-2.2 1.4a11 11 0 0 0 6.8 6.8L16 14l4.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5A16.5 16.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5z"/><path d="M14.5 3.5a6 6 0 0 1 6 6M14.5 7a2.5 2.5 0 0 1 2.5 2.5"/>');
+const IC_COPY=RI('<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>');
+const SAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>{ u=String(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u; try{ const x=new URL(u); return /^https?:$/.test(x.protocol)?x.href:''; }catch(e){ return ''; } };
 const okPhoto=s=>/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(s||'')?s:'';
+const okLeaf=s=>/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(s||'')?s:'';
 const okMail=s=>/^[^\s@<>"']+@[^\s@<>"']+$/.test(s||'')?s:'';
 function toast(s){ const t=document.getElementById('toast'); t.textContent=s; t.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('on'),2000); }
 async function copy(s,msg){ try{ await navigator.clipboard.writeText(s); toast(msg); }catch(e){ toast(s); } }
@@ -94,28 +108,28 @@ async function load(){
   return {err:herr||'none'};
 }
 async function render(d){
-  const th=d.t==='doctoro'?'doctoro':'sales';
+  const th=['doctoro','doctor'].includes(d.t)?d.t:'sales', doc=th==='doctor';
   document.body.className='t-'+th;
-  document.querySelector('meta[name=theme-color]').content=th==='doctoro'?'#A9B6C1':'#FB4A00';
-  document.title=`${d.n||''} ${d.g||''} · OSSTEM`.trim();
-  const m=OC.digits(d.m), o=OC.digits(d.o), url=safeUrl(d.w), ph=okPhoto(d.ph), mail=okMail(d.e);
+  document.querySelector('meta[name=theme-color]').content={sales:'#FB4A00',doctoro:'#A9B6C1',doctor:'#F9F9F9'}[th];
+  document.title=(doc?`${d.n||''} ${d.g||''} · ${d.b||''}`:`${d.n||''} ${d.g||''} · OSSTEM`).trim();
+  const m=OC.digits(d.m), o=OC.digits(d.o), url=safeUrl(d.w), ph=okPhoto(d.ph), mail=okMail(d.e), lf=okLeaf(d.lf), cl=okLeaf(d.cl);
   const map=d.a?'https://map.naver.com/p/search/'+encodeURIComponent(d.a):'';
-  const logo=await OC.fullLogoURL(th==='doctoro'?'#000000':'#ffffff');
-  /* 영업사원: 번호를 마디마다 줄바꿈(010 / 1234 / 5678) · 닥터오: 한 줄 */
-  const lines=n=>esc(n).split(/[-\s.]+/).filter(Boolean).join('<br>');
-  const box=(label,go,num,tel)=>`<a class="box" href="tel:${tel}"><p class="hd">${label?`<b>${label}</b>`:''}<span>${go}</span>${ARROW_R}</p><p class="num">${th==='doctoro'?esc(num):lines(num)}</p></a>`;
-  const boxes= th==='doctoro'
-    ? (d.m||d.o ? box('','문의하기',d.m||d.o,m||o) : '')
-    : [d.m&&box('핸드폰','전화하기',d.m,m), d.o&&box('회사','전화하기',d.o,o)].filter(Boolean).join('');
+  const logo=doc?'':await OC.fullLogoURL(th==='doctoro'?'#000000':'#ffffff');
+  const top=doc ? `<span class="cl${cl?' img':''}">${cl?`<img src="${cl}" alt="${esc(d.b||'치과 로고')}">`:esc(d.b||'치과 로고')}</span>`
+                : (logo?`<img class="os" src="${logo}" alt="OSSTEM IMPLANT">`:'<span></span>');
+  /* 큰 칸: 핸드폰(없으면 회사·치과 전화) — 번호를 누르면 전화, 오른쪽 아이콘은 메일 쓰기 · 전화 걸기 */
+  const bigNum=d.m||d.o, bigTel=m||o, bigLabel=d.m?'Mobile':(doc?'Clinic':'Office');
+  const box=bigNum?`<div class="box"><p class="hd">${bigLabel}<span class="acts">${mail?`<a href="mailto:${esc(mail)}" aria-label="메일 쓰기">${IC_MAIL_B}</a>`:''}<a href="tel:${bigTel}" aria-label="전화 걸기">${IC_CALL}</a></span></p><a class="num" href="tel:${bigTel}">${esc(bigNum)}</a></div>`:'';
   const rows=[
-    d.a&&['주소',`<a href="${esc(map)}" target="_blank" rel="noopener">${d.z?esc(d.z)+' ':''}${esc(d.a)}</a>`],
-    mail&&['이메일',`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`],
-    url&&['홈페이지',`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(d.w.replace(/^https?:\/\//,''))}</a>`],
-    d.k&&['카카오톡',`<button data-copy="${esc(d.k)}">${esc(d.k)}</button>`],
-    d.p&&['담당 제품',esc(d.p)]
+    d.a&&['Address',`<a href="${esc(map)}" target="_blank" rel="noopener">${d.z?esc(d.z)+' ':''}${esc(d.a)}${IC_MAP}</a>`],
+    d.m&&d.o&&[doc?'Clinic Tel.':'Office Tel.',`<a href="tel:${o}">${esc(d.o)}${IC_TEL}</a>`],
+    mail&&['E-mail',`<a href="mailto:${esc(mail)}">${esc(mail)}${IC_MAIL}</a>`],
+    url&&['Homepage',`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(d.w.replace(/^https?:\/\//,''))}${IC_LINK}</a>`],
+    d.k&&['KakaoTalk',`<button data-copy="${esc(d.k)}" aria-label="카카오톡 ID 복사">${esc(d.k)}${IC_COPY}</button>`],
+    d.p&&!doc&&['Products',esc(d.p)]
   ].filter(Boolean);
   document.getElementById('app').innerHTML=`<div class="dz">
-    <div class="top">${logo?`<img src="${logo}" alt="OSSTEM IMPLANT">`:'<span></span>'}<button id="share" aria-label="명함 공유하기">${ARROW_UR}</button></div>
+    <div class="top">${top}<button id="share" aria-label="명함 공유하기" title="명함 공유하기">${SHARE}</button></div>
     ${th==='doctoro'?'<p class="brand">DOCTOR.O</p>':''}
     <section class="hero">
       <div class="ph" ${ph?`style="background-image:url('${ph}')"`:''}>${ph?'':`<span>${esc((d.n||'O').slice(0,1))}</span>`}</div>
@@ -126,9 +140,10 @@ async function render(d){
         ${d.i?`<p class="tag">${esc(d.i)}</p>`:''}
       </div>
     </section>
-    ${boxes?`<div class="boxes">${boxes}</div>`:''}
-    ${rows.length?`<dl class="rows">${rows.map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')}</dl>`:''}
+    ${box}
     <button class="save" id="save">${SAVE}연락처 저장</button>
+    ${rows.length?`<dl class="rows">${rows.map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')}</dl>`:''}
+    ${lf?`<section class="leaf"><p class="leaf-h">리플렛</p><img src="${lf}" alt="${esc(d.n||'')} 리플렛"></section>`:''}
   </div>`;
   document.getElementById('save').onclick=()=>{
     const blob=new Blob([OC.vcard(d)],{type:'text/vcard;charset=utf-8'}), a=document.createElement('a');

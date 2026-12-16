@@ -82,7 +82,7 @@ async function status(id){
   $('#app').innerHTML=`<div class="grid">
     <section class="box"><h2>스티커 미리보기 <small>${OC.STYLES[style]} · ${OC.STK.W}×${OC.STK.H}px (가로 약 100mm · 300dpi)</small></h2>
       <canvas id="stk"></canvas>
-      <dl>${d.ph?`<dt>사진</dt><dd><img src="${esc(d.ph)}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"></dd>`:''}${rows}</dl></section>
+      <dl>${d.ph?`<dt>사진</dt><dd><img src="${esc(d.ph)}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"></dd>`:''}${rows}${/^data:image\/(jpeg|png|webp);base64,/.test(d.lf||'')?`<dt>리플렛</dt><dd><img src="${esc(d.lf)}" alt="" style="width:120px;border-radius:6px;box-shadow:0 0 0 1px #0001"></dd>`:''}</dl></section>
     <section class="box"><h2>이렇게 처리해 주세요</h2>
       <div class="step"><span class="num">1</span><div><b>스티커 인쇄 파일 받기</b><p>라벨 프린터나 인쇄소에 보낼 파일이에요.</p>
         <div class="btns"><button class="btn pri" id="dl-stk">${sv(DL)}스티커 PNG</button><button class="btn" id="dl-qr">${sv(DL)}QR만 PNG</button></div></div></div>

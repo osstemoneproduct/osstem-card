@@ -23,7 +23,7 @@ const STYLES={orange:'오렌지',white:'화이트'};
 const newId=()=>{ const r=crypto.getRandomValues(new Uint8Array(6)); return [...r].map(x=>ID_CH[x%ID_CH.length]).join(''); };
 const shortUrl=id=>HOST+'?id='+id;
 /* QR 주소 — 명함 내용(사진 제외)을 주소에 담아서 등록 전에도 바로 열려요. 디자인 연구소가 c/<id>.json을 등록하면 그 내용(사진 포함)이 우선이에요 */
-async function cardUrl(id,d){ const r={...d}; delete r.ph; return shortUrl(id)+'#d='+await pack(r); }
+async function cardUrl(id,d){ const r={...d}; delete r.ph; delete r.lf; delete r.cl; return shortUrl(id)+'#d='+await pack(r); }
 const digits=s=>String(s||'').replace(/[^\d+]/g,'');
 
 /* --- QR --- */
@@ -92,7 +92,7 @@ function vcard(d){
   const e=s=>String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
   const url=d.w?(/^https?:\/\//i.test(d.w)?d.w:'https://'+d.w):'';
   const ph=/^data:image\/jpeg;base64,/.test(d.ph||'')?d.ph.split(',')[1]:'';
-  return ['BEGIN:VCARD','VERSION:3.0',`FN:${e(d.n)}`,`N:${e(d.n)};;;;`,'ORG:오스템임플란트'+(d.b?';'+e(d.b):''),d.g?`TITLE:${e(d.g)}`:'',
+  return ['BEGIN:VCARD','VERSION:3.0',`FN:${e(d.n)}`,`N:${e(d.n)};;;;`,(d.t==='doctor'?'ORG:'+e(d.b||''):'ORG:오스템임플란트'+(d.b?';'+e(d.b):'')),d.g?`TITLE:${e(d.g)}`:'',
     d.m?`TEL;TYPE=CELL:${digits(d.m)}`:'',d.o?`TEL;TYPE=WORK,VOICE:${digits(d.o)}`:'',d.e?`EMAIL:${e(d.e)}`:'',
     d.a?`ADR;TYPE=WORK:;;${e(d.a)};;;${e(d.z)};`:'',url?`URL:${url}`:'',
     (d.p||d.k)?`NOTE:${e([d.p&&'담당 제품 '+d.p,d.k&&'카카오톡 '+d.k].filter(Boolean).join(' / '))}`:'',
